@@ -1,0 +1,112 @@
+syntax = "proto3";
+
+package catalog;
+
+service CatalogService {
+  rpc CreateService(CreateServiceRequest) returns (CreateServiceResponse);
+  rpc GetAllServices(GetAllServicesRequest) returns (GetAllServicesResponse);
+  rpc GetServiceById(GetServiceByIdRequest) returns (GetServiceByIdResponse);
+  rpc UpdateService(UpdateServiceRequest) returns (UpdateServiceResponse);
+  rpc DeleteService(DeleteServiceRequest) returns (DeleteServiceResponse);
+}
+
+message Service {
+  string id = 1;
+  string name = 2;
+  string description = 3;
+  string category = 4;
+  string version = 5;
+  ServiceStatus status = 6;
+  string sandboxEndpoint = 7;
+  string productionEndpoint = 8;
+  string documentationUrl = 9;
+  string createdAt = 10;
+  string updatedAt = 11;
+}
+
+enum ServiceStatus {
+  ACTIVE = 0;
+  DEPRECATED = 1;
+  BETA = 2;
+}
+
+message CreateServiceRequest {
+  string name = 1;
+  string description = 2;
+  string category = 3;
+  string version = 4;
+  ServiceStatus status = 5;
+  string sandboxEndpoint = 6;
+  string productionEndpoint = 7;
+  string documentationUrl = 8;
+}
+
+message CreateServiceResponse {
+  bool success = 1;
+  Service service = 2;
+  string message = 3;
+  ErrorCode errorCode = 4;
+}
+
+message GetAllServicesRequest {
+  string category = 1;
+  ServiceStatus status = 2;
+  string search = 3;
+}
+
+message GetAllServicesResponse {
+  bool success = 1;
+  repeated Service services = 2;
+  int32 count = 3;
+  string message = 4;
+  ErrorCode errorCode = 5;
+}
+
+message GetServiceByIdRequest {
+  string id = 1;
+}
+
+message GetServiceByIdResponse {
+  bool success = 1;
+  Service service = 2;
+  string message = 3;
+  ErrorCode errorCode = 4;
+}
+
+message UpdateServiceRequest {
+  string id = 1;
+  string name = 2;
+  string description = 3;
+  string category = 4;
+  string version = 5;
+  ServiceStatus status = 6;
+  string sandboxEndpoint = 7;
+  string productionEndpoint = 8;
+  string documentationUrl = 9;
+}
+
+message UpdateServiceResponse {
+  bool success = 1;
+  Service service = 2;
+  string message = 3;
+  ErrorCode errorCode = 4;
+}
+
+message DeleteServiceRequest {
+  string id = 1;
+}
+
+message DeleteServiceResponse {
+  bool success = 1;
+  string message = 2;
+  ErrorCode errorCode = 3;
+}
+
+
+enum ErrorCode {
+  NONE = 0;
+  INVALID_INPUT = 1;
+  SERVICE_EXISTS = 2;
+  SERVICE_NOT_FOUND = 3;
+  INTERNAL_ERROR = 4;
+}
